@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "ts-node src/server.ts",
-    "dev": "tsx watch src/server.ts"
-},
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "test": "jest --passWithNoTests"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Sfakiye/job-application-api.git"
@@ -28,9 +29,12 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   }
 }
