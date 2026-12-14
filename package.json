@@ -6,7 +6,9 @@
   "scripts": {
     "start": "tsx src/server.ts",
     "dev": "tsx watch src/server.ts",
-    "test": "jest --passWithNoTests"
+    "lint": "eslint .",
+    "test": "jest --passWithNoTests --coverage"
+    
   },
   "repository": {
     "type": "git",
@@ -24,17 +26,20 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "helmet": "^8.3.0"
+    "helmet": "^8.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
   }
 }
