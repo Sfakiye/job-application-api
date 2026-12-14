@@ -21,6 +21,12 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 *.lcov
+.env
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+coverage/
+dist/
+logs/
 
 # nyc test coverage
 .nyc_output
