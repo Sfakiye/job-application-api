@@ -1,48 +1,54 @@
+import { HTTP_STATUS } from "../../../constants/httpConstants";
+
 /**
- * Base class for errors the API knows how to handle.
+ * Class representing a repository error.
+ * Extends the built-in Error class to include an error code.
  */
-export class AppError extends Error {
-    public readonly code: string;
-    public readonly statusCode: number;
+export class RepositoryError extends Error {
+    code: string;
+    statusCode: number;
 
     /**
-     * @param message - Human-readable description of the error.
-     * @param code - Short machine-readable error code.
-     * @param statusCode - HTTP status code to send to the client.
+     * Creates a new RepositoryError instance.
+     * @param {string} message - The error message.
+     * @param {string} code - The error code.
+     * @param {number} code - The the http response code.
      */
-    constructor(message: string, code: string, statusCode: number) {
+    constructor(
+        message: string,
+        code: string,
+        statusCode: number = HTTP_STATUS.INTERNAL_SERVER_ERROR
+    ) {
         super(message);
-        this.name = this.constructor.name;
+        this.name = "RepositoryError";
         this.code = code;
         this.statusCode = statusCode;
-        Object.setPrototypeOf(this, new.target.prototype);
+        Object.setPrototypeOf(this, RepositoryError.prototype);
     }
 }
 
 /**
- * Error thrown by the repository layer when a database operation fails.
+ * Class representing a service error.
+ * Extends the built-in Error class to include an error code.
  */
-export class RepositoryError extends AppError {
-    /**
-     * @param message - Description of what went wrong.
-     * @param code - Error code, defaults to "REPOSITORY_ERROR".
-     * @param statusCode - HTTP status code, defaults to 500.
-     */
-    constructor(message: string, code: string = "REPOSITORY_ERROR", statusCode: number = 500) {
-        super(message, code, statusCode);
-    }
-}
+export class ServiceError extends Error {
+    code: string;
+    statusCode: number;
 
-/**
- * Error thrown by the service layer for business-rule failures.
- */
-export class ServiceError extends AppError {
     /**
-     * @param message - Description of what went wrong.
-     * @param code - Error code, defaults to "SERVICE_ERROR".
-     * @param statusCode - HTTP status code, defaults to 400.
+     * Creates a new ServiceError instance.
+     * @param {string} message - The error message.
+     * @param {string} code - The error code.
+     * @param {number} code - The the http response code.
      */
-    constructor(message: string, code: string = "SERVICE_ERROR", statusCode: number = 400) {
-        super(message, code, statusCode);
+    constructor(
+        message: string,
+        code: string,
+        statusCode: number = HTTP_STATUS.INTERNAL_SERVER_ERROR
+    ) {
+        super(message);
+        this.name = "ServiceError";
+        this.code = code;
+        this.statusCode = statusCode;
     }
 }
