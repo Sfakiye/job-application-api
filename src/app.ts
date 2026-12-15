@@ -2,7 +2,8 @@ import express, { Express } from "express";
 import helmet from "helmet";
 import cors from "cors";
 import healthRoutes from "./api/v1/routes/healthRoutes";
-
+import applicationRoutes from "./api/v1/routes/applicationRoutes";
+import { notFoundHandler, errorHandler } from "./api/v1/middleware/errorHandler";
 
 const app: Express = express();
 
@@ -11,5 +12,9 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/v1/health", healthRoutes);
+app.use("/api/v1/applications", applicationRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;
