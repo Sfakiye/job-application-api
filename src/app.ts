@@ -3,6 +3,7 @@ import helmet from "helmet";
 import cors from "cors";
 import healthRoutes from "./api/v1/routes/healthRoutes";
 import applicationRoutes from "./api/v1/routes/applicationRoutes";
+import companyRoutes from "./api/v1/routes/companyRoutes";
 import { notFoundHandler, errorHandler } from "./api/v1/middleware/errorHandler";
 
 const app: Express = express();
@@ -13,6 +14,7 @@ app.use(express.json());
 
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/applications", applicationRoutes);
+app.use("/api/v1/companies", companyRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
