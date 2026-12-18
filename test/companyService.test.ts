@@ -42,3 +42,51 @@ describe("companyService", () => {
         expect(result).toEqual({ id: "company_1", name: "Shopify" });
     });
 });
+
+it("list should return all companies", async () => {
+    mockedRepo.getDocuments.mockResolvedValue({
+        docs: [
+            fakeDoc("c1", {}),
+            fakeDoc("c2", {}),
+        ],
+    } as never);
+
+    const result = await companyService.list();
+
+    expect(result).toHaveLength(2);
+    expect(mockedRepo.getDocuments).toHaveBeenCalledWith("companies");
+});
+
+it("update should update an existing company", async () => {
+    mockedRepo.getDocumentById.mockResolvedValue(
+        fakeDoc("c1", { name: "Shopify" }) as never
+    );
+
+    mockedRepo.updateDocument.mockResolvedValue(undefined as never);
+
+    await companyService.update("c1", { name: "New Name" });
+
+    expect(mockedRepo.updateDocument).toHaveBeenCalledWith(
+        "companies",
+        "c1",
+        expect.objectContaining({
+            name: "New Name",
+            updatedAt: expect.any(Date),
+        })
+    );
+});
+
+it("remove should delete an existing company", async () => {
+    mockedRepo.getDocumentById.mockResolvedValue(
+        fakeDoc("c1", { name: "Shopify" }) as never
+    );
+
+    mockedRepo.deleteDocument.mockResolvedValue(undefined as never);
+
+    await companyService.remove("c1");
+
+    expect(mockedRepo.deleteDocument).toHaveBeenCalledWith(
+        "companies",
+        "c1"
+    );
+});
