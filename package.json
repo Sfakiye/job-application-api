@@ -7,7 +7,7 @@
     "start": "tsx src/server.ts",
     "dev": "tsx watch src/server.ts",
     "lint": "eslint .",
-    "test": "jest --passWithNoTests --coverage"
+    "test": "jest --coverage"
   },
   "repository": {
     "type": "git",
