@@ -7,7 +7,7 @@
     "start": "tsx src/server.ts",
     "dev": "tsx watch src/server.ts",
     "lint": "eslint .",
-    "test": "jest --passWithNoTests --coverage"
+    "test": "jest --coverage --runInBand"
   },
   "repository": {
     "type": "git",
@@ -35,8 +35,10 @@
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
     "eslint": "^10.16.0",
     "jest": "^30.5.2",
+    "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
