@@ -1,6 +1,8 @@
 import express, { Express } from "express";
 import helmet from "helmet";
 import cors from "cors";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./config/swaggerConfig";
 import healthRoutes from "./api/v1/routes/healthRoutes";
 import applicationRoutes from "./api/v1/routes/applicationRoutes";
 import companyRoutes from "./api/v1/routes/companyRoutes";
@@ -17,6 +19,8 @@ app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/applications", applicationRoutes);
 app.use("/api/v1/companies", companyRoutes);
 app.use("/api/v1/contacts", contactRoutes);
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use(notFoundHandler);
 app.use(errorHandler);
